@@ -1,7 +1,7 @@
 
 import Navbar from "@/Components/client/Navbar";
 import Footer from "@/Components/server/Footer";
-
+import AuthProvider from "@/Provider/AuthProvider";
 
 
 
@@ -35,9 +35,11 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <AuthProvider>
         <Navbar></Navbar>
         {children}
         <Footer></Footer>
+        </AuthProvider>
         </body>
     </html>
   );
