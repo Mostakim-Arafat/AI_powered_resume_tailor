@@ -3,7 +3,7 @@
 import React, { useState } from 'react'
 // import {useCreateUserWithEmailAndPassword, useSignInWithEmailAndPassword} from "react-firebase-hooks/auth"
 import {auth} from "../../lib/firebase"
-import { createUserWithEmailAndPassword,signInWithEmailAndPassword } from 'firebase/auth'
+import { createUserWithEmailAndPassword,signInWithEmailAndPassword,updateProfile} from 'firebase/auth'
 import {
     Field,
     FieldDescription,
@@ -17,7 +17,7 @@ import { useRouter } from 'next/navigation'
 import { useAuth } from '@/hooks/custom'
 
 interface FormProps {
-    type: 'login' | 'register'
+    type: 'login' | 'register' | 'profile'
 }
 
 const Form = ({ type }: FormProps) => {
@@ -28,7 +28,7 @@ const Form = ({ type }: FormProps) => {
     const [username, setUsername] = useState('')
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
-
+    const {user} = useAuth()
 
     const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault()
@@ -48,7 +48,11 @@ const Form = ({ type }: FormProps) => {
        
         console.log('Registration Payload:', { username, email, password })
         try{
-            await createUserWithEmailAndPassword(auth,email,password)
+            const userInfos = await createUserWithEmailAndPassword(auth,email,password)
+            const users = userInfos.user
+            await updateProfile(users,{
+                displayName : username,
+            })
             alert('user Registered')
         }
         catch(e){
@@ -56,6 +60,17 @@ const Form = ({ type }: FormProps) => {
         }
 
     }
+
+    // const handleProfile = async(e:React.FormEvent<HTMLFormElement>) => {
+    //     e.preventDefault()
+    //     try{
+    //         await updateProfile(user,{
+                
+    //         })
+    //     }catch(e){
+    //         console.error(e)
+    //     }
+    // }
 
       if (type === 'register') {
         return (
@@ -105,6 +120,57 @@ const Form = ({ type }: FormProps) => {
                     </FieldSet>
                     <Button type='submit' className="mt-4 w-full">Register</Button>
                 </form>
+            </div>
+        )
+    }
+      if (type === 'profile') {
+        return (
+            <div>
+                {/* <form onSubmit={handleProfile}>
+                    <FieldSet className="w-full max-w-xs">
+                        <FieldGroup>
+                            <Field>
+                                <FieldLabel htmlFor="username">Username</FieldLabel>
+                                <Input
+                                    id="username"
+                                    type="text"
+                                    placeholder="Max Leiter"
+                                    // value={username}
+                                    onChange={(e) => setUsername(e.target.value)}
+                                />
+                                <FieldDescription>
+                                    Choose a unique username for your account.
+                                </FieldDescription>
+                            </Field>
+                            <Field>
+                                <FieldLabel htmlFor="password">Password</FieldLabel>
+                                <FieldDescription>
+                                    Must be at least 8 characters long.
+                                </FieldDescription>
+                                <Input
+                                    id="password"
+                                    type="password"
+                                    defaultValue={}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                />
+                            </Field>
+                            <Field>
+                                <FieldLabel htmlFor="password">Image</FieldLabel>
+                                <FieldDescription>
+                                  Upload a image
+                                </FieldDescription>
+                                <Input
+                                    id="img"
+                                    type="file"
+                                    
+                                    // onChange={(e) => setPassword(e.target.value)}
+                                />
+                            </Field>
+                        </FieldGroup>
+                    </FieldSet>
+                    <Button type='submit' className="mt-4 w-full">Register</Button>
+                </form> */}
+                <h1>Building..............</h1>
             </div>
         )
     }
