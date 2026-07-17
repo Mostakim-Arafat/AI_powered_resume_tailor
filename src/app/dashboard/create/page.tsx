@@ -1,12 +1,42 @@
-import Link from "next/link";
+'use client'
 
+
+import Link from "next/link";
+import { useDropzone } from "react-dropzone"
+import { JSX } from "react/jsx-runtime";
 
 
 const Create = () => {
-    return(
+
+    const { acceptedFiles, getInputProps, getRootProps } = useDropzone({
+        accept: {
+            "image/jpeg": [],
+            "image/png": [],
+            "application/pdf": [], 
+            "application/msword": [],
+        }
+    })
+    const files: JSX.Element[] = acceptedFiles.map(file => (
+        <li key={file.path}>{file.size} - {file.name}</li>
+        
+    ))
+
+
+
+    return (
         <div>
-            <h1>Upload Job description</h1>
-            <p>Option 1 : Doc</p> 
+            {/* <h1>Upload Job description</h1> */}
+            <section className="container">
+                <div {...getRootProps({ className: "dropzone" })}>
+                    <input {...getInputProps()} />
+                    <p>Drag n drop some files here, or click to select files</p>
+                </div>
+                <aside>
+                    <h4>Files</h4>
+                    <ul>{files}</ul>
+                </aside>
+            </section>
+            <p>Option 1 : Doc</p>
             <p>Option 2 : PDF</p>
             <p>Option 3 : Image</p>
             <h1>View Resume</h1>
