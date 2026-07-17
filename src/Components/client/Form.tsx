@@ -38,6 +38,19 @@ const Form = ({ type }: FormProps) => {
             console.error(e)
         }
     }
+    const autoLogin = async (e: React.MouseEvent<HTMLButtonElement>) => {
+        e.preventDefault()
+        try {
+            const res = await signInWithEmailAndPassword(auth, "loco@gmail.com", "12345678")
+            console.log(res)
+            router.push('/dashboard')
+        }
+        catch (e) {
+            console.error(e)
+        }
+    }
+
+
 
     const handleRegister = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault()
@@ -174,7 +187,9 @@ const Form = ({ type }: FormProps) => {
                         <Button type='submit' className="mt-6 w-full py-2.5 bg-black hover:bg-gray-800 text-white font-medium rounded-lg text-sm shadow transition-colors duration-200">
                             Login
                         </Button>
-                        <Button>Demo_Login</Button>
+                        <Button type='button' onClick={autoLogin} className="w-full py-2.5 bg-gray-200 hover:bg-gray-300 text-black font-medium rounded-lg text-sm transition-colors duration-200">
+                            Demo_Login
+                        </Button>
                     </form>
                 </div>
             </div>
